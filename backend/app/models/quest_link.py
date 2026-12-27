@@ -1,8 +1,13 @@
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import (BigInteger, CheckConstraint, ForeignKey, Numeric,
-                        UniqueConstraint)
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    ForeignKey,
+    Numeric,
+    UniqueConstraint,
+)
 from sqlalchemy.dialects.postgresql import TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 

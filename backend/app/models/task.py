@@ -1,16 +1,22 @@
 from datetime import date, datetime
 from typing import Any
 
-from sqlalchemy import (BigInteger, Boolean, CheckConstraint, Date, ForeignKey,
-                        Index, Integer, String)
-from sqlalchemy.dialects import postgresql
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    Date,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+)
 from sqlalchemy.dialects.postgresql import JSONB, TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.base import Base
 from app.models.character import Character
 from app.models.quest_link import QuestLink
-from app.models.user import User
 
 
 class Task(Base):
