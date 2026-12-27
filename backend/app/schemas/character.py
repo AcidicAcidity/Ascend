@@ -17,7 +17,7 @@ class CreateCharacter(BaseModel):
     def validate_name(cls, v: str) -> str:
         if v.strip() != v:
             raise ValueError("Имя не может начинаться/заканчиваться пробелом")
-        if v.isdigit():
+        if any(c.isdigit() for c in v):
             raise ValueError("Имя не может состоять из цифр")
         return v
 
@@ -35,13 +35,13 @@ class UpdateCharacter(BaseModel):
     # TODO: settings JSONB
 
 class DeleteCharacter(BaseModel):
-    pass
-    # TODO: на подумать
+    id: int
 
 class ReturnCharacter(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+    name: str
     xp_total: int
     strength: int
     health: int
@@ -52,8 +52,8 @@ class ReturnCharacter(BaseModel):
     resting_started_at: datetime | None
     skin: Theme
     lang: Lang
-    intro_seen: bool
-    # TODO: settings JSONB
+    intro_screen: bool
+    settings: dict
     created_at: datetime
 
 
