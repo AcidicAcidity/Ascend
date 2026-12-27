@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, Index, String
+from sqlalchemy import CheckConstraint, Index, String, Enum
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.dialects.postgresql import TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -8,6 +8,7 @@ from sqlalchemy.sql.sqltypes import BigInteger
 
 from app.base import Base
 from app.models.character import Character
+from backend.app.enums import user_role, user_status
 
 
 class User(Base):
@@ -15,8 +16,8 @@ class User(Base):
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     login: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    status: Mapped[str] = mapped_column(String(50), nullable=False, default="active")
-    role: Mapped[str] = mapped_column(String(50), nullable=False, default="client")
+    status: Mapped[user_status.UserStatus] = mapped_column(Enum(user_status.UserStatus))
+    role: Mapped[user_role.UserRole] = mapped_column(Enum(user_role.UserRole))
     created_at: Mapped[datetime] = mapped_column(TIMESTAMP, nullable=False, server_default="NOW()")
 
     character: Mapped["Character"] = relationship(
