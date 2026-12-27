@@ -1,5 +1,4 @@
-from  passlib.context import CryptContext
-from sqlalchemy.util.deprecations import deprecated
+from passlib.context import CryptContext
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
