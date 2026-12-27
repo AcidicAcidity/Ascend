@@ -1,10 +1,10 @@
-from sqlalchemy.ext.asyncio import AsyncSession
-
-from ..db import async_session
-from models.user import User
-from enums import user_status, user_role
 import password_service
 from sqlalchemy import select
+
+from backend.app.db import async_session
+from backend.app.enums import user_role, user_status
+from backend.app.exceptions.user_exceptions import UserNotFoundError
+from backend.app.models.user import User
 
 
 # Создаем нового пользователя
@@ -12,7 +12,7 @@ async def add_new_user(login: str, password: str,
     status: user_status.UserStatus | None = None, role: user_role.UserRole | None = None):
     hash_password = password_service.create_hash_password(password)
 
-    user_kwargs = {"login": login, "hash_password": hash_password}
+    user_kwargs = {"login": login, "password_hash": hash_password}
 
     if status is not None:
         user_kwargs["status"] = status
@@ -42,7 +42,7 @@ async def delete_user(id: int) -> bool:
         user = result.scalar_one_or_none()
 
         if user is None:
-            return False
+            raise UserNotFoundError
 
         await session.delete(user)
         await session.commit()
@@ -56,7 +56,7 @@ async def change_status(id: int, status: user_status.UserStatus) -> User | None:
         user = result.scalar_one_or_none()
 
         if user is None:
-            return None
+            raise UserNotFoundError
 
         user.status = status
         await session.commit()
@@ -71,7 +71,7 @@ async def change_role(id: int, role: user_role.UserRole) -> User | None:
         user = result.scalar_one_or_none()
 
         if user is None:
-            return None
+            raise UserNotFoundError
 
         user.role = role
         await session.commit()
