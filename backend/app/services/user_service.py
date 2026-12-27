@@ -1,10 +1,10 @@
-from app.services import password_service
 from sqlalchemy import select
 
 from app.db import async_session
 from app.enums import user_role, user_status
 from app.exceptions.user_exceptions import UserNotFoundError
 from app.models.user import User
+from app.services import password_service
 
 
 # Создаем нового пользователя

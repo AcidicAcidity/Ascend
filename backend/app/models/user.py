@@ -6,8 +6,8 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql.sqltypes import BigInteger
 
 from app.base import Base
-from app.models.character import Character
 from app.enums import user_role, user_status
+from app.models.character import Character
 
 
 class User(Base):
