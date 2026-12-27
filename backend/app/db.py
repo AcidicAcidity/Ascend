@@ -6,8 +6,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
-dotenv_path = "./.env"
-load_dotenv(dotenv_path)
+DOTENV_PATH = "./.env"
+load_dotenv(DOTENV_PATH)
 
 DATABASE_URL = f"postgresql+asyncpg://{os.getenv('DB_USER')}:{os.getenv('DB_PASS')}@localhost/ascend"
 
