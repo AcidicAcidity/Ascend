@@ -2,16 +2,16 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.util import defaultdict
 
-from backend.app.db import async_session
-from backend.app.enums.character_skill import CharacterSkill
-from backend.app.exceptions.character_exceptions import (
+from app.db import async_session
+from app.enums.character_skill import CharacterSkill
+from app.exceptions.character_exceptions import (
     STAT_MAX,
     CharacterAlreadyExistsError,
     CharacterNotFoundError,
     StatLimitExceedError,
 )
-from backend.app.models.character import Character
-from backend.app.schemas.character import CreateCharacter
+from app.models.character import Character
+from app.schemas.character import CreateCharacter
 
 
 async def create_character(user_id: int, data: CreateCharacter) -> Character:

@@ -7,7 +7,7 @@ from sqlalchemy.sql.sqltypes import BigInteger
 
 from app.base import Base
 from app.models.character import Character
-from backend.app.enums import user_role, user_status
+from app.enums import user_role, user_status
 
 
 class User(Base):
