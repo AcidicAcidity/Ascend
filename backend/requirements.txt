@@ -18,4 +18,5 @@ pytest-asyncio==0.25.0
 httpx==0.28.1
 aiosqlite==0.20.0
 
-DEV: ruff[latest]
+# DEV:
+ruff[latest]
