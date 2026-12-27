@@ -1,7 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, Index, String, Enum
-from sqlalchemy.dialects import postgresql
+from sqlalchemy import CheckConstraint, Enum, Index, String
 from sqlalchemy.dialects.postgresql import TIMESTAMP
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql.sqltypes import BigInteger
