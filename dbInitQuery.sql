@@ -47,7 +47,7 @@ CREATE TABLE characters (
   rest_started_at TIMESTAMPTZ,
 
   -- UI-настройки
-  skin            VARCHAR(20)   NOT NULL DEFAULT 'win98',
+  skin            VARCHAR(20)   NOT NULL DEFAULT 'black',
   lang            VARCHAR(5)    NOT NULL DEFAULT 'ru',
   intro_seen      BOOLEAN       NOT NULL DEFAULT FALSE,
 
